@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tech_Cultivation — Grow Smarter. Harvest Better.</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --green-dark:#1B5E20;--green-mid:#2E7D32;--green-light:#66BB6A;--green-pale:#E8F5E9;
+  --beige:#F5F5DC;--beige-dark:#E8E8C8;--beige-mid:#F0EFD5;
+  --text-dark:#1a1a1a;--text-mid:#444;--text-light:#777;
+  --white:#fff;--shadow:0 4px 20px rgba(27,94,32,0.10);
+  --radius:14px;--radius-sm:8px;
+}
+body{font-family:'Open Sans',sans-serif;background:var(--beige-mid);color:var(--text-dark);min-height:100vh;}
+h1,h2,h3,h4,h5{font-family:'Poppins',sans-serif;}
+nav{background:var(--green-dark);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.18);}
+.nav-logo{color:var(--beige);font-family:'Poppins',sans-serif;font-size:1.4rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;}
+.nav-logo span{color:var(--green-light);}
+.nav-links{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.nav-link{color:#cde8ce;font-size:.92rem;font-weight:500;padding:7px 16px;border-radius:50px;cursor:pointer;border:none;background:transparent;transition:.2s;font-family:'Open Sans',sans-serif;}
+.nav-link:hover,.nav-link.active{background:rgba(102,187,106,0.18);color:var(--beige);}
+.cart-btn{background:var(--green-light);color:var(--green-dark);padding:7px 18px;border-radius:50px;font-weight:700;cursor:pointer;border:none;font-family:'Poppins',sans-serif;font-size:.9rem;display:flex;align-items:center;gap:6px;transition:.15s;}
+.cart-btn:hover{background:#81C784;transform:scale(1.04);}
+.cart-count{background:var(--green-dark);color:var(--beige);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;}
+.page{display:none;animation:fadeIn .35s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(135deg,#1B5E20 0%,#2E7D32 50%,#388E3C 100%);color:var(--white);padding:90px 2rem 100px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='30' cy='30' r='60' fill='%2366BB6A' opacity='0.07'/%3E%3Ccircle cx='160' cy='160' r='80' fill='%2366BB6A' opacity='0.05'/%3E%3Ccircle cx='180' cy='20' r='50' fill='%23A5D6A7' opacity='0.06'/%3E%3Ccircle cx='10' cy='150' r='40' fill='%23A5D6A7' opacity='0.04'/%3E%3C/svg%3E");background-size:cover;}
+.hero-content{position:relative;z-index:1;max-width:700px;margin:0 auto;}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;margin-bottom:18px;line-height:1.12;letter-spacing:-1px;}
+.hero h1 span{color:var(--green-light);}
+.hero p{font-size:1.15rem;opacity:.88;margin-bottom:40px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7;}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--green-light);color:var(--green-dark);padding:14px 34px;border-radius:50px;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;border:none;cursor:pointer;transition:.2s;box-shadow:0 4px 16px rgba(102,187,106,0.35);}
+.btn-primary:hover{background:#81C784;transform:translateY(-2px);box-shadow:0 8px 24px rgba(102,187,106,0.4);}
+.btn-outline{background:transparent;color:var(--beige);padding:14px 34px;border-radius:50px;font-family:'Poppins',sans-serif;font-weight:600;font-size:1rem;border:2px solid rgba(245,245,220,0.5);cursor:pointer;transition:.2s;}
+.btn-outline:hover{background:rgba(245,245,220,0.12);transform:translateY(-2px);}
+.section{padding:60px 2rem;}
+.section-title{font-size:1.9rem;font-weight:700;color:var(--green-dark);margin-bottom:8px;}
+.section-subtitle{color:var(--text-mid);margin-bottom:36px;font-size:1rem;line-height:1.6;}
+.container{max-width:1100px;margin:0 auto;}
+.categories{background:var(--white);padding:56px 2rem;}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-top:32px;}
+.cat-card{background:linear-gradient(135deg,var(--green-dark),var(--green-mid));color:var(--white);border-radius:var(--radius);padding:38px 24px;text-align:center;cursor:pointer;transition:.25s;position:relative;overflow:hidden;}
+.cat-card::before{content:'';position:absolute;top:-20px;right:-20px;width:90px;height:90px;background:rgba(102,187,106,0.2);border-radius:50%;}
+.cat-card::after{content:'';position:absolute;bottom:-30px;left:-15px;width:70px;height:70px;background:rgba(165,214,167,0.1);border-radius:50%;}
+.cat-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(27,94,32,0.25);}
+.cat-icon{font-size:2.8rem;margin-bottom:14px;position:relative;z-index:1;}
+.cat-card h3{font-size:1.2rem;font-weight:700;position:relative;z-index:1;}
+.cat-card p{font-size:.86rem;opacity:.82;margin-top:8px;line-height:1.5;position:relative;z-index:1;}
+.promo-banner{background:linear-gradient(90deg,#1B5E20 0%,#2E7D32 60%,#388E3C 100%);color:var(--white);text-align:center;padding:40px 2rem;}
+.promo-tag{display:inline-block;background:var(--green-light);color:var(--green-dark);font-weight:800;padding:6px 22px;border-radius:50px;font-size:1rem;margin-bottom:14px;font-family:'Poppins',sans-serif;}
+.promo-banner h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;}
+.promo-banner p{font-size:1rem;opacity:.85;margin-top:10px;max-width:500px;margin-left:auto;margin-right:auto;}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;}
+.feat-card{background:var(--white);border-radius:var(--radius);padding:30px 22px;text-align:center;box-shadow:var(--shadow);transition:.2s;}
+.feat-card:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(27,94,32,0.13);}
+.feat-icon{font-size:2.4rem;margin-bottom:14px;}
+.feat-card h4{font-family:'Poppins',sans-serif;font-weight:700;color:var(--green-dark);font-size:1rem;margin-bottom:8px;}
+.feat-card p{font-size:.85rem;color:var(--text-mid);line-height:1.65;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;}
+.product-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:.25s;position:relative;}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(27,94,32,0.16);}
+.plant-img-placeholder{width:100%;height:200px;display:flex;align-items:center;justify-content:center;font-size:5rem;background:linear-gradient(135deg,var(--green-pale),var(--beige-mid));}
+.badge{position:absolute;top:14px;left:14px;background:var(--green-light);color:var(--green-dark);font-weight:700;font-size:.73rem;padding:5px 13px;border-radius:50px;font-family:'Poppins',sans-serif;letter-spacing:.3px;}
+.product-body{padding:20px 20px 22px;}
+.product-body h3{font-size:1.15rem;font-weight:700;color:var(--green-dark);margin-bottom:5px;}
+.product-meta{font-size:.82rem;color:var(--text-light);margin-bottom:12px;line-height:1.55;}
+.product-price{font-family:'Poppins',sans-serif;font-size:1.3rem;font-weight:700;color:var(--green-dark);}
+.product-btn{width:100%;margin-top:14px;background:var(--green-dark);color:var(--white);border:none;border-radius:50px;padding:11px;font-family:'Poppins',sans-serif;font-weight:600;font-size:.92rem;cursor:pointer;transition:.18s;}
+.product-btn:hover{background:var(--green-mid);}
+.info-section{background:var(--white);border-radius:var(--radius);padding:30px;margin-bottom:30px;box-shadow:var(--shadow);}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px;}
+.info-item{background:var(--green-pale);border-radius:var(--radius-sm);padding:20px 18px;border-left:4px solid var(--green-light);}
+.info-item h4{font-family:'Poppins',sans-serif;font-weight:700;color:var(--green-dark);margin-bottom:8px;font-size:.97rem;}
+.info-item p{font-size:.84rem;color:var(--text-mid);line-height:1.65;}
+.free-note{background:linear-gradient(90deg,var(--green-light),#A5D6A7);color:var(--green-dark);text-align:center;padding:15px;border-radius:var(--radius-sm);font-weight:700;font-size:.95rem;margin-top:20px;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;align-items:center;justify-content:center;padding:16px;}
+.overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:var(--radius);max-width:560px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,0.25);}
+.modal-header{background:linear-gradient(135deg,var(--green-dark),var(--green-mid));color:var(--white);padding:22px 26px;border-radius:var(--radius) var(--radius) 0 0;display:flex;align-items:center;justify-content:space-between;}
+.modal-header h3{font-size:1.3rem;font-weight:700;}
+.modal-close{background:rgba(255,255,255,0.18);border:none;color:var(--white);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:.15s;}
+.modal-close:hover{background:rgba(255,255,255,0.28);}
+.modal-body{padding:26px;}
+.step-label{font-family:'Poppins',sans-serif;font-weight:700;color:var(--green-dark);font-size:.9rem;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.step-num{background:var(--green-dark);color:var(--white);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;}
+.radio-group{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px;}
+.radio-opt{padding:9px 18px;border:2px solid var(--beige-dark);border-radius:50px;cursor:pointer;font-size:.88rem;font-weight:500;transition:.18s;user-select:none;}
+.radio-opt:hover{border-color:#A5D6A7;}
+.radio-opt.selected{border-color:var(--green-mid);background:var(--green-pale);color:var(--green-dark);font-weight:600;}
+.qty-row{display:flex;align-items:center;gap:16px;margin-bottom:22px;}
+.qty-btn{background:var(--green-pale);border:none;width:36px;height:36px;border-radius:50%;font-size:1.3rem;cursor:pointer;color:var(--green-dark);font-weight:700;display:flex;align-items:center;justify-content:center;transition:.15s;}
+.qty-btn:hover{background:#C8E6C9;}
+.qty-val{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.15rem;min-width:30px;text-align:center;}
+.addon-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--beige-dark);}
+.addon-row:last-of-type{border-bottom:none;}
+.addon-check{accent-color:var(--green-dark);width:18px;height:18px;cursor:pointer;flex-shrink:0;}
+.addon-info{flex:1;margin-left:12px;}
+.addon-info label{font-weight:600;font-size:.9rem;cursor:pointer;display:block;}
+.addon-info p{font-size:.8rem;color:var(--text-light);margin-top:2px;}
+.addon-price{font-family:'Poppins',sans-serif;font-weight:700;color:var(--green-dark);white-space:nowrap;margin-left:12px;}
+.price-summary{background:var(--green-pale);border-radius:var(--radius-sm);padding:18px;margin-top:20px;}
+.price-row{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:7px;}
+.price-row:last-child{margin-bottom:0;}
+.price-row.total{font-weight:700;font-size:1.1rem;color:var(--green-dark);border-top:1px solid #C8E6C9;padding-top:11px;margin-top:7px;}
+.add-cart-btn{width:100%;margin-top:18px;background:var(--green-dark);color:var(--white);border:none;border-radius:50px;padding:15px;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:.18s;}
+.add-cart-btn:hover{background:var(--green-mid);}
+.gh-info-card{background:var(--green-pale);border-radius:var(--radius-sm);padding:18px 16px;text-align:center;}
+.gh-info-card .ico{font-size:2rem;margin-bottom:8px;}
+.gh-info-card h5{font-family:'Poppins',sans-serif;font-weight:700;color:var(--green-dark);font-size:.88rem;margin-bottom:4px;}
+.gh-info-card p{font-size:.78rem;color:var(--text-mid);line-height:1.5;}
+.gh-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.25s;}
+.gh-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(27,94,32,0.15);}
+.gh-card-img{height:210px;display:flex;align-items:center;justify-content:center;font-size:5.5rem;background:linear-gradient(135deg,#C8E6C9,#A5D6A7);}
+.gh-card-body{padding:22px;}
+.gh-card-body h3{font-size:1.18rem;font-weight:700;color:var(--green-dark);margin-bottom:6px;}
+.gh-card-body p{font-size:.85rem;color:var(--text-mid);margin:6px 0 12px;line-height:1.6;}
+.gh-size{display:inline-block;background:var(--beige-dark);padding:5px 14px;border-radius:50px;font-size:.8rem;font-weight:600;color:var(--text-mid);}
+.gh-feature{font-size:.83rem;color:var(--text-mid);margin:5px 0;padding-left:20px;position:relative;line-height:1.5;}
+.gh-feature::before{content:'✓';position:absolute;left:0;color:var(--green-light);font-weight:700;}
+.cart-empty{text-align:center;padding:70px 20px;color:var(--text-light);}
+.cart-empty .ico{font-size:4.5rem;margin-bottom:18px;}
+.cart-table{width:100%;border-collapse:collapse;}
+.cart-table th{background:var(--green-dark);color:var(--white);padding:13px 16px;text-align:left;font-family:'Poppins',sans-serif;font-size:.88rem;font-weight:600;}
+.cart-table th:first-child{border-radius:var(--radius-sm) 0 0 0;}
+.cart-table th:last-child{border-radius:0 var(--radius-sm) 0 0;}
+.cart-table td{padding:13px 16px;border-bottom:1px solid var(--beige-dark);vertical-align:middle;font-size:.9rem;}
+.cart-table tr:last-child td{border-bottom:none;}
+.cart-qty-btn{background:var(--green-pale);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1rem;color:var(--green-dark);font-weight:700;transition:.15s;}
+.cart-qty-btn:hover{background:#C8E6C9;}
+.cart-remove{background:none;border:none;color:#e53935;cursor:pointer;font-size:1.2rem;padding:0 4px;transition:.15s;}
+.cart-remove:hover{transform:scale(1.2);}
+.cart-summary{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);}
+.discount-bar{border-radius:var(--radius-sm);padding:13px 18px;margin-bottom:20px;font-size:.88rem;color:var(--green-dark);font-weight:600;border-left:4px solid var(--green-light);}
+.payment-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;}
+.pay-opt{padding:13px 10px;border:2px solid var(--beige-dark);border-radius:var(--radius-sm);cursor:pointer;text-align:center;font-size:.85rem;font-weight:500;transition:.18s;user-select:none;}
+.pay-opt:hover{border-color:#A5D6A7;background:var(--green-pale);}
+.pay-opt.selected{border-color:var(--green-mid);background:var(--green-pale);color:var(--green-dark);font-weight:700;}
+.checkout-btn{width:100%;margin-top:18px;background:var(--green-dark);color:var(--white);border:none;border-radius:50px;padding:16px;font-family:'Poppins',sans-serif;font-weight:700;font-size:1.05rem;cursor:pointer;transition:.18s;}
+.checkout-btn:hover{background:var(--green-mid);}
+.toast{position:fixed;bottom:28px;right:28px;background:var(--green-dark);color:var(--white);padding:14px 24px;border-radius:var(--radius-sm);font-weight:600;font-size:.92rem;z-index:1000;box-shadow:0 10px 30px rgba(0,0,0,0.22);transform:translateY(90px);opacity:0;transition:.32s cubic-bezier(.34,1.56,.64,1);}
+.toast.show{transform:none;opacity:1;}
+@media(max-width:768px){
+  nav{padding:0 1rem;}
+  .nav-links{gap:2px;}
+  .nav-link{padding:6px 10px;font-size:.82rem;}
+  .section{padding:40px 1rem;}
+  .categories{padding:40px 1rem;}
+  .hero{padding:60px 1.5rem 70px;}
+  .modal-body{padding:18px;}
+  .cart-table{font-size:.82rem;}
+  .cart-table th,.cart-table td{padding:9px 10px;}
+}
+@media(max-width:480px){
+  .nav-logo{font-size:1.1rem;}
+  .cart-btn span:not(.cart-count){display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">🌿 <span>Tech_</span>Cultivation</div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')">Home</button>
+    <button class="nav-link" onclick="showPage('plants')">Plants</button>
+    <button class="nav-link" onclick="showPage('greenhouses')">Greenhouses</button>
+    <button class="cart-btn" onclick="showPage('cart')">
+      🛒 <span>Cart</span> <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Grow <span>Smarter.</span><br>Harvest Better.</h1>
+      <p>Premium plants & fully automated greenhouse systems for modern growers. From seed to harvest, we make it effortless.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('plants')">🌿 Shop Plants</button>
+        <button class="btn-outline" onclick="showPage('greenhouses')">🏡 Explore Greenhouses</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="promo-banner">
+    <div class="promo-tag">🎉 LIMITED OFFER</div>
+    <h2>Get 30% OFF Your Entire Order!</h2>
+    <p>Spend 2,000 L.E or more and the discount applies automatically at checkout — no code needed.</p>
+  </div>
+
+  <div class="categories">
+    <div class="container">
+      <h2 class="section-title">What We Offer</h2>
+      <p class="section-subtitle">Everything you need to grow, automate, and thrive — all in one place.</p>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="showPage('plants')">
+          <div class="cat-icon">🌿</div>
+          <h3>Plants</h3>
+          <p>Seedlings, grown plants & seeds with expert growing guidance</p>
+        </div>
+        <div class="cat-card" onclick="showPage('greenhouses')" style="background:linear-gradient(135deg,#2E7D32,#43A047);">
+          <div class="cat-icon">🏡</div>
+          <h3>Greenhouses</h3>
+          <p>Fully automated systems designed for terrace & garden spaces</p>
+        </div>
+        <div class="cat-card" style="background:linear-gradient(135deg,#388E3C,#558B2F);cursor:default;">
+          <div class="cat-icon">📱</div>
+          <h3>Smart Control</h3>
+          <p>Mobile app integration to monitor your greenhouse remotely</p>
+        </div>
+        <div class="cat-card" style="background:linear-gradient(135deg,#1B5E20,#2E7D32);cursor:default;">
+          <div class="cat-icon">☀️</div>
+          <h3>Solar Energy</h3>
+          <p>Sustainable solar panel add-ons for your greenhouse system</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="background:var(--beige-mid);">
+    <div class="container">
+      <h2 class="section-title" style="text-align:center;">Why Choose Tech_Cultivation?</h2>
+      <p class="section-subtitle" style="text-align:center;">Technology meets nature for the best growing experience and results.</p>
+      <div class="feat-grid">
+        <div class="feat-card"><div class="feat-icon">🤖</div><h4>Fully Automated</h4><p>Smart systems monitor watering, temperature, and nutrients automatically — 24/7.</p></div>
+        <div class="feat-card"><div class="feat-icon">♻️</div><h4>Sustainable Solutions</h4><p>Soilless cultivation & solar panels dramatically reduce your environmental footprint.</p></div>
+        <div class="feat-card"><div class="feat-icon">📈</div><h4>Higher Productivity</h4><p>Horizontal farming increases yield while reducing cost, space, and labor.</p></div>
+        <div class="feat-card"><div class="feat-icon">🌡️</div><h4>Climate Control</h4><p>Gothic arch design ensures perfect heat retention and natural airflow year-round.</p></div>
+        <div class="feat-card"><div class="feat-icon">💧</div><h4>Water Efficient</h4><p>Soilless systems use up to 90% less water compared to traditional soil farming.</p></div>
+        <div class="feat-card"><div class="feat-icon">📦</div><h4>Free Growing Catalog</h4><p>Every seed and seedling order comes with a complimentary expert growing guide.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANTS PAGE -->
+<div class="page" id="page-plants">
+  <div class="section">
+    <div class="container">
+      <h2 class="section-title">🌿 Our Plants</h2>
+      <p class="section-subtitle">Medical-grade plants with proven health benefits, carefully selected for home growers.</p>
+      <div class="info-section">
+        <h3 style="color:var(--green-dark);margin-bottom:6px;">Plant Benefits & Growth Guide</h3>
+        <p style="font-size:.88rem;color:var(--text-mid);">Each plant is chosen for its health impact and ease of home cultivation.</p>
+        <div class="info-grid">
+          <div class="info-item">
+            <h4>🥬 Kale <span style="background:var(--green-light);color:var(--green-dark);font-size:.68rem;padding:3px 9px;border-radius:50px;margin-left:6px;font-weight:700;">Best Seller</span></h4>
+            <p>Boosts immunity and rich in vitamins A, C & K. One of nature's most powerful superfoods and easiest to grow at home.</p>
+            <p style="margin-top:8px;font-weight:600;color:var(--green-dark);">⏱ Growth period: 55–75 days</p>
+          </div>
+          <div class="info-item">
+            <h4>🌿 Ginseng</h4>
+            <p>Improves energy, focus and cognitive performance. A prized long-term medicinal herb used for centuries in traditional medicine.</p>
+            <p style="margin-top:8px;font-weight:600;color:var(--green-dark);">⏱ Long-term growth plant</p>
+          </div>
+          <div class="info-item">
+            <h4>🌱 Rosemary</h4>
+            <p>Improves memory and reduces stress. Adds a wonderful aroma to any space and doubles as a culinary herb.</p>
+            <p style="margin-top:8px;font-weight:600;color:var(--green-dark);">⏱ Growth period: 2–3 months</p>
+          </div>
+        </div>
+        <div class="free-note">🎁 FREE Growing Catalog included with every seed or seedling order!</div>
+      </div>
+      <div class="products-grid">
+        <div class="product-card" onclick="openPlantModal('kale')">
+          <div class="badge">⭐ Best Seller</div>
+          <div class="plant-img-placeholder">🥬</div>
+          <div class="product-body">
+            <h3>Kale</h3>
+            <p class="product-meta">Boosts immunity · Rich in vitamins A, C & K · 55–75 days growth</p>
+            <div class="product-price">From 100 L.E</div>
+            <button class="product-btn">Configure & Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-card" onclick="openPlantModal('ginseng')">
+          <div class="plant-img-placeholder">🌿</div>
+          <div class="product-body">
+            <h3>Ginseng</h3>
+            <p class="product-meta">Boosts energy & focus · Long-term medicinal herb · High value</p>
+            <div class="product-price">From 500 L.E</div>
+            <button class="product-btn">Configure & Add to Cart</button>
+          </div>
+        </div>
+        <div class="product-card" onclick="openPlantModal('rosemary')">
+          <div class="plant-img-placeholder">🌱</div>
+          <div class="product-body">
+            <h3>Rosemary</h3>
+            <p class="product-meta">Improves memory · Aromatic herb · Culinary & medicinal uses</p>
+            <div class="product-price">From 50 L.E</div>
+            <button class="product-btn">Configure & Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GREENHOUSES PAGE -->
+<div class="page" id="page-greenhouses">
+  <div class="section">
+    <div class="container">
+      <h2 class="section-title">🏡 Automated Greenhouses</h2>
+      <p class="section-subtitle">State-of-the-art automated growing systems engineered for maximum yield in minimum space.</p>
+      <div class="info-section">
+        <h3 style="color:var(--green-dark);margin-bottom:20px;">Our Technology Advantage</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;">
+          <div>
+            <h4 style="color:var(--green-dark);margin-bottom:14px;font-size:1rem;">⛪ Gothic Arch Structure</h4>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+              <div class="gh-info-card"><div class="ico">☀️</div><h5>High Light</h5><p>Superior photosynthesis through optimal light penetration</p></div>
+              <div class="gh-info-card"><div class="ico">🔥</div><h5>Heat Retention</h5><p>Energy efficient design locks warmth inside</p></div>
+              <div class="gh-info-card"><div class="ico">💨</div><h5>Ventilation</h5><p>Natural airflow system improves overall crop health</p></div>
+              <div class="gh-info-card"><div class="ico">💧</div><h5>No Dripping</h5><p>Prevents water drip to reduce crop disease risk</p></div>
+            </div>
+          </div>
+          <div>
+            <h4 style="color:var(--green-dark);margin-bottom:12px;font-size:1rem;">🌾 Horizontal Farming</h4>
+            <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:18px;">
+              <div class="gh-feature">Lower cost & highly energy efficient</div>
+              <div class="gh-feature">Strong root anchoring system</div>
+              <div class="gh-feature">Uniform water & nutrient distribution</div>
+              <div class="gh-feature">Better aeration for plant roots</div>
+              <div class="gh-feature">Suitable for a wide variety of crops</div>
+              <div class="gh-feature">Simple and efficient irrigation</div>
+            </div>
+            <h4 style="color:var(--green-dark);margin-bottom:12px;font-size:1rem;">🧪 Soilless Cultivation</h4>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <div class="gh-feature">Solves soil degradation problems</div>
+              <div class="gh-feature">Addresses water shortage challenges</div>
+              <div class="gh-feature">Sustainable response to climate change</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="products-grid">
+        <div class="gh-card">
+          <div class="gh-card-img">🏚️</div>
+          <div class="gh-card-body">
+            <h3>Terrace Greenhouse</h3>
+            <span class="gh-size">📐 50 × 50 × 100 cm</span>
+            <p style="margin-top:12px;">Perfect for balconies and small terraces. Compact, powerful, and fully automated.</p>
+            <div style="margin:12px 0;">
+              <div class="gh-feature">Fully automated watering & nutrient delivery</div>
+              <div class="gh-feature">Improves crop quality and quantity</div>
+              <div class="gh-feature">FREE seeds included — 10 seeds</div>
+            </div>
+            <button class="product-btn" onclick="openGHModal('terrace')">Configure & Add to Cart</button>
+          </div>
+        </div>
+        <div class="gh-card">
+          <div class="gh-card-img">🏡</div>
+          <div class="gh-card-body">
+            <h3>Garden Greenhouse</h3>
+            <span class="gh-size">📐 100 × 100 × 200 cm</span>
+            <p style="margin-top:12px;">Designed for garden spaces. Larger capacity with full automation for serious growers.</p>
+            <div style="margin:12px 0;">
+              <div class="gh-feature">Fully automated watering & nutrient delivery</div>
+              <div class="gh-feature">Improves crop quality and quantity</div>
+              <div class="gh-feature">FREE seeds included — 10 seeds</div>
+            </div>
+            <button class="product-btn" onclick="openGHModal('garden')">Configure & Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART PAGE -->
+<div class="page" id="page-cart">
+  <div class="section">
+    <div class="container">
+      <h2 class="section-title">🛒 Your Cart</h2>
+      <p class="section-subtitle">Review your items, adjust quantities, and proceed to checkout.</p>
+      <div id="cart-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PLANT MODAL -->
+<div class="overlay" id="plant-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-plant-title">Configure Plant</h3>
+      <button class="modal-close" onclick="closeModal('plant-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="step-label"><span class="step-num">1</span> Select Type</div>
+      <div class="radio-group" id="type-opts">
+        <div class="radio-opt selected" data-val="seedling" onclick="selectType(this)">🌱 Seedling</div>
+        <div class="radio-opt" data-val="grown" onclick="selectType(this)">🌿 Grown Plant</div>
+        <div class="radio-opt" data-val="seeds10" onclick="selectType(this)">🌾 10 Seeds — 60 L.E</div>
+        <div class="radio-opt" data-val="seeds20" onclick="selectType(this)">🌾 20 Seeds — 100 L.E</div>
+      </div>
+      <div class="step-label"><span class="step-num">2</span> Quantity</div>
+      <div class="qty-row">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <span class="qty-val" id="plant-qty">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+        <span style="font-size:.85rem;color:var(--text-light);">units (max 10)</span>
+      </div>
+      <div id="addon-section" style="display:none;">
+        <div class="step-label"><span class="step-num">3</span> Add-ons <span style="font-size:.76rem;font-weight:400;color:var(--text-light);margin-left:4px;">(seeds only)</span></div>
+        <div class="addon-row">
+          <input type="checkbox" class="addon-check" id="addon-peat" onchange="calcPrice()"/>
+          <div class="addon-info">
+            <label for="addon-peat">🌱 Peat Moss & Perlite (1kg)</label>
+            <p>Premium growing medium for better germination and root development</p>
+          </div>
+          <span class="addon-price">+40 L.E</span>
+        </div>
+        <div class="addon-row">
+          <input type="checkbox" class="addon-check" id="addon-npk" onchange="calcPrice()"/>
+          <div class="addon-info">
+            <label for="addon-npk">🧪 NPK Fertilizer (100g)</label>
+            <p>Balanced macro-nutrients for healthy, vigorous plant growth</p>
+          </div>
+          <span class="addon-price">+20 L.E</span>
+        </div>
+      </div>
+      <div class="price-summary">
+        <div class="price-row"><span>Base price</span><span id="sum-base">—</span></div>
+        <div class="price-row"><span>Add-ons</span><span id="sum-addons">0 L.E</span></div>
+        <div class="price-row total"><span>Total</span><span id="sum-total">—</span></div>
+      </div>
+      <button class="add-cart-btn" onclick="addPlantToCart()">➕ Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- GREENHOUSE MODAL -->
+<div class="overlay" id="gh-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="gh-modal-title">Configure Greenhouse</h3>
+      <button class="modal-close" onclick="closeModal('gh-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:var(--green-pale);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:20px;font-size:.88rem;color:var(--green-dark);">
+        🎁 <strong>Free seeds (10 seeds) included</strong> with every greenhouse purchase!
+      </div>
+      <div class="step-label"><span class="step-num">1</span> Select Add-ons</div>
+      <div class="addon-row">
+        <input type="checkbox" class="addon-check" id="gh-app" onchange="calcGHPrice()"/>
+        <div class="addon-info">
+          <label for="gh-app">📱 Mobile Application</label>
+          <p>Monitor, control & automate your greenhouse from anywhere</p>
+        </div>
+        <span class="addon-price">+500 L.E</span>
+      </div>
+      <div class="addon-row">
+        <input type="checkbox" class="addon-check" id="gh-solar" onchange="calcGHPrice()"/>
+        <div class="addon-info">
+          <label for="gh-solar">☀️ Solar Panels</label>
+          <p>Eco-friendly energy source for fully off-grid operation</p>
+        </div>
+        <span class="addon-price">+300 L.E</span>
+      </div>
+      <div class="addon-row">
+        <input type="checkbox" class="addon-check" id="gh-peat" onchange="calcGHPrice()"/>
+        <div class="addon-info">
+          <label for="gh-peat">🌱 Peat Moss & Perlite (1kg)</label>
+          <p>Premium growing medium for soilless cultivation systems</p>
+        </div>
+        <span class="addon-price">+30 L.E</span>
+      </div>
+      <div class="addon-row">
+        <input type="checkbox" class="addon-check" id="gh-npk" onchange="calcGHPrice()"/>
+        <div class="addon-info">
+          <label for="gh-npk">🧪 NPK Fertilizer (100g)</label>
+          <p>Balanced nutrients for optimal crop production and quality</p>
+        </div>
+        <span class="addon-price">+20 L.E</span>
+      </div>
+      <div class="price-summary">
+        <div class="price-row"><span>Greenhouse base</span><span id="gh-sum-base">—</span></div>
+        <div class="price-row"><span>Add-ons</span><span id="gh-sum-addons">0 L.E</span></div>
+        <div class="price-row total"><span>Total</span><span id="gh-sum-total">—</span></div>
+      </div>
+      <button class="add-cart-btn" onclick="addGHToCart()">➕ Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let cart = [];
+let currentPlant = null;
+let currentPlantType = 'seedling';
+let plantQty = 1;
+let currentGH = null;
+let selectedPayment = '';
+
+const plants = {
+  kale:    { name: 'Kale',     emoji: '🥬', basePrice: 100 },
+  ginseng: { name: 'Ginseng',  emoji: '🌿', basePrice: 500 },
+  rosemary:{ name: 'Rosemary', emoji: '🌱', basePrice: 50  }
+};
+
+const greenhouses = {
+  terrace: { name: 'Terrace Greenhouse', emoji: '🏚️', size: '50×50×100 cm',   price: 1500 },
+  garden:  { name: 'Garden Greenhouse',  emoji: '🏡', size: '100×100×200 cm', price: 2500 }
+};
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const map = { home: 0, plants: 1, greenhouses: 2 };
+  if (map[id] !== undefined) document.querySelectorAll('.nav-link')[map[id]].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'cart') renderCart();
+}
+
+function openPlantModal(plantKey) {
+  currentPlant = plantKey;
+  currentPlantType = 'seedling';
+  plantQty = 1;
+  document.getElementById('plant-qty').textContent = 1;
+  document.querySelectorAll('#type-opts .radio-opt').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('#type-opts .radio-opt')[0].classList.add('selected');
+  document.getElementById('addon-peat').checked = false;
+  document.getElementById('addon-npk').checked = false;
+  document.getElementById('addon-section').style.display = 'none';
+  document.getElementById('modal-plant-title').textContent = plants[plantKey].emoji + ' ' + plants[plantKey].name;
+  calcPrice();
+  document.getElementById('plant-modal').classList.add('open');
+}
+
+function selectType(el) {
+  document.querySelectorAll('#type-opts .radio-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  currentPlantType = el.dataset.val;
+  const isSeeds = currentPlantType === 'seeds10' || currentPlantType === 'seeds20';
+  document.getElementById('addon-section').style.display = isSeeds ? 'block' : 'none';
+  if (!isSeeds) { document.getElementById('addon-peat').checked = false; document.getElementById('addon-npk').checked = false; }
+  calcPrice();
+}
+
+function changeQty(d) {
+  plantQty = Math.max(1, Math.min(10, plantQty + d));
+  document.getElementById('plant-qty').textContent = plantQty;
+  calcPrice();
+}
+
+function calcPrice() {
+  if (!currentPlant) return;
+  const base = plants[currentPlant].basePrice;
+  let typePrice = currentPlantType === 'seeds10' ? 60 : currentPlantType === 'seeds20' ? 100 : base;
+  const lineBase = typePrice * plantQty;
+  let addons = 0;
+  const isSeeds = currentPlantType === 'seeds10' || currentPlantType === 'seeds20';
+  if (isSeeds) {
+    if (document.getElementById('addon-peat').checked) addons += 40;
+    if (document.getElementById('addon-npk').checked)  addons += 20;
+  }
+  document.getElementById('sum-base').textContent   = lineBase + ' L.E';
+  document.getElementById('sum-addons').textContent = addons + ' L.E';
+  document.getElementById('sum-total').textContent  = (lineBase + addons) + ' L.E';
+}
+
+function addPlantToCart() {
+  const p = plants[currentPlant];
+  let typeLabel, unitPrice;
+  if      (currentPlantType === 'seedling') { typeLabel = 'Seedling';   unitPrice = p.basePrice; }
+  else if (currentPlantType === 'grown')    { typeLabel = 'Grown Plant'; unitPrice = p.basePrice; }
+  else if (currentPlantType === 'seeds10')  { typeLabel = '10 Seeds';    unitPrice = 60; }
+  else                                      { typeLabel = '20 Seeds';    unitPrice = 100; }
+  const isSeeds = currentPlantType === 'seeds10' || currentPlantType === 'seeds20';
+  let addonsTotal = 0, addonsLabel = [];
+  if (isSeeds) {
+    if (document.getElementById('addon-peat').checked) { addonsTotal += 40; addonsLabel.push('Peat Moss'); }
+    if (document.getElementById('addon-npk').checked)  { addonsTotal += 20; addonsLabel.push('NPK Fertilizer'); }
+  }
+  cart.push({ id: Date.now(), name: p.emoji+' '+p.name, detail: typeLabel+(addonsLabel.length?' + '+addonsLabel.join(', '):''), qty: plantQty, unitPrice: unitPrice+addonsTotal, total: (unitPrice*plantQty)+addonsTotal });
+  updateCartCount(); closeModal('plant-modal'); showToast('🌿 '+p.name+' added to cart!');
+}
+
+function openGHModal(ghKey) {
+  currentGH = ghKey;
+  ['gh-app','gh-solar','gh-peat','gh-npk'].forEach(id => document.getElementById(id).checked = false);
+  document.getElementById('gh-modal-title').textContent = greenhouses[ghKey].emoji+' '+greenhouses[ghKey].name;
+  calcGHPrice();
+  document.getElementById('gh-modal').classList.add('open');
+}
+
+function calcGHPrice() {
+  if (!currentGH) return;
+  const base = greenhouses[currentGH].price;
+  let addons = 0;
+  if (document.getElementById('gh-app').checked)   addons += 500;
+  if (document.getElementById('gh-solar').checked) addons += 300;
+  if (document.getElementById('gh-peat').checked)  addons += 30;
+  if (document.getElementById('gh-npk').checked)   addons += 20;
+  document.getElementById('gh-sum-base').textContent   = base+' L.E';
+  document.getElementById('gh-sum-addons').textContent = addons+' L.E';
+  document.getElementById('gh-sum-total').textContent  = (base+addons)+' L.E';
+}
+
+function addGHToCart() {
+  const gh = greenhouses[currentGH];
+  let addons = 0, addonsLabel = [];
+  if (document.getElementById('gh-app').checked)   { addons+=500; addonsLabel.push('Mobile App'); }
+  if (document.getElementById('gh-solar').checked) { addons+=300; addonsLabel.push('Solar Panels'); }
+  if (document.getElementById('gh-peat').checked)  { addons+=30;  addonsLabel.push('Peat Moss'); }
+  if (document.getElementById('gh-npk').checked)   { addons+=20;  addonsLabel.push('NPK Fertilizer'); }
+  cart.push({ id: Date.now(), name: gh.emoji+' '+gh.name, detail: gh.size+(addonsLabel.length?' + '+addonsLabel.join(', '):'')+'  · Free 10 Seeds', qty: 1, unitPrice: gh.price+addons, total: gh.price+addons });
+  updateCartCount(); closeModal('gh-modal'); showToast('🏡 '+gh.name+' added to cart!');
+}
+
+function renderCart() {
+  const el = document.getElementById('cart-content');
+  if (cart.length === 0) {
+    el.innerHTML = `<div class="cart-empty"><div class="ico">🛒</div><h3 style="font-family:'Poppins',sans-serif;color:var(--text-mid);margin-bottom:8px;">Your cart is empty</h3><p style="color:var(--text-light);">Browse our plants and greenhouses to get started.</p><button class="btn-primary" style="margin-top:26px;" onclick="showPage('plants')">🌿 Shop Plants</button></div>`;
+    return;
+  }
+  const subtotal = cart.reduce((a,i)=>a+i.total,0);
+  const delivery = 100, discountElig = subtotal>=2000;
+  const discount = discountElig ? Math.round(subtotal*0.30) : 0;
+  const grandTotal = subtotal+delivery-discount, toGo = discountElig ? 0 : 2000-subtotal;
+  const rows = cart.map(item=>`<tr><td><strong>${item.name}</strong><br><span style="font-size:.78rem;color:var(--text-light);">${item.detail}</span></td><td><div style="display:flex;align-items:center;gap:8px;"><button class="cart-qty-btn" onclick="changeCartQty(${item.id},-1)">−</button><span style="font-weight:600;min-width:20px;text-align:center;">${item.qty}</span><button class="cart-qty-btn" onclick="changeCartQty(${item.id},1)">+</button></div></td><td style="font-family:'Poppins',sans-serif;font-weight:700;white-space:nowrap;">${item.total} L.E</td><td><button class="cart-remove" onclick="removeItem(${item.id})">🗑</button></td></tr>`).join('');
+  const payments=[{label:'💸 Instapay',key:'Instapay'},{label:'📱 Vodafone Cash',key:'Vodafone Cash'},{label:'💳 Credit/Debit Card',key:'Credit/Debit Card'},{label:'🚪 Cash on Delivery',key:'Cash on Delivery'}];
+  const payBtns=payments.map(p=>`<div class="pay-opt ${selectedPayment===p.key?'selected':''}" onclick="selectPayment('${p.key}')">${p.label}</div>`).join('');
+  el.innerHTML=`<div style="display:grid;grid-template-columns:1fr 340px;gap:26px;align-items:start;" id="cart-grid"><div><div class="discount-bar" style="background:${discountElig?'#E8F5E9':'var(--green-pale)'};">${discountElig?`🎉 <strong>30% discount applied!</strong> You saved <strong>${discount} L.E</strong>!`:`🎯 Spend <strong>${toGo} more L.E</strong> to unlock <strong>30% OFF</strong>!`}</div><div style="background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);"><table class="cart-table"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div><div class="cart-summary"><h3 style="color:var(--green-dark);margin-bottom:20px;">Order Summary</h3><div class="price-summary" style="margin-bottom:0;"><div class="price-row"><span>Subtotal</span><span>${subtotal} L.E</span></div><div class="price-row"><span>Delivery fee</span><span>${delivery} L.E</span></div>${discountElig?`<div class="price-row" style="color:#2E7D32;font-weight:600;"><span>Discount (30%)</span><span>−${discount} L.E</span></div>`:''}<div class="price-row total"><span>Grand Total</span><span>${grandTotal} L.E</span></div></div><div style="margin-top:22px;"><div style="font-family:'Poppins',sans-serif;font-weight:700;color:var(--green-dark);font-size:.9rem;margin-bottom:12px;">Payment Method</div><div class="payment-grid">${payBtns}</div><button class="checkout-btn" onclick="checkout()">✅ Place Order</button></div></div></div><style>@media(max-width:720px){#cart-grid{grid-template-columns:1fr !important;}}</style>`;
+}
+
+function changeCartQty(id,d){const item=cart.find(i=>i.id===id);if(!item)return;item.qty=Math.max(1,Math.min(10,item.qty+d));item.total=item.unitPrice*item.qty;updateCartCount();renderCart();}
+function removeItem(id){cart=cart.filter(i=>i.id!==id);updateCartCount();renderCart();}
+function selectPayment(p){selectedPayment=p;renderCart();}
+function checkout(){if(!selectedPayment){showToast('⚠️ Please select a payment method!');return;}cart=[];selectedPayment='';updateCartCount();showToast('🎉 Order placed successfully! Thank you!');setTimeout(()=>showPage('home'),1400);}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function updateCartCount(){document.getElementById('cart-count').textContent=cart.reduce((a,i)=>a+i.qty,0);}
+let toastTimer;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800);}
+document.querySelectorAll('.overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.overlay.open').forEach(o=>o.classList.remove('open'));});
+</script>
+</body>
+</html>
